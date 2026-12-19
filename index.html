@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Soham Navale</title>
+<meta name="claude:search" content="Interactive personal portfolio of an AI/ML engineer: portrait hero with credential badges, clickable result tiles, an explorable case-study pipeline, filterable project cards that open detailed case-study dialogs, a GitHub repositories grid, skills that reveal where they were used, an expandable experience timeline, research and patents, and a command palette for quick navigation. Deep navy modern design, like a developer portfolio or online resume.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Soham Navale: AI/ML engineer building LLM document intelligence, forecasting models and production ML pipelines.">
+<meta property="og:title" content="Soham Navale · AI/ML Engineer">
+<meta property="og:description" content="LLM document intelligence, forecasting models and production ML pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--bg2:#101c46;--bg3:#16245a;--ink:#eef1fb;--mute:#a9b3d6;--line:#25336c;
+--c1:#3b4fd8;--c2:#4fc1c6;--c3:#f7e463;--c4:#e8452c;--r:22px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(42px,6.2vw,78px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 35%,#c4cfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;margin-bottom:34px}
+.lead{color:var(--mute);font-size:18px;max-width:62ch;margin-top:12px}
+.alt{background:var(--bg2)}
+:focus-visible{outline:3px solid var(--c2);outline-offset:3px;border-radius:8px}
+
+/* progress + nav */
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));z-index:20}
+nav{position:sticky;top:0;z-index:10;background:rgb(11 20 51/.92);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px)}
+nav .me-s{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:"Red Hat Display";font-weight:800;font-size:18px;white-space:nowrap}
+nav .me-s img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--c2)}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{color:var(--ink)}
+.links a.on{color:var(--bg);background:var(--ink)}
+@media(max-width:1020px){.links{display:none}}
+@media(max-width:420px){#open-cmd .k{display:none}}
+.k{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--mute)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid var(--line);color:var(--ink);background:var(--bg2);cursor:pointer;transition:border-color .2s,transform .2s}
+.btn:hover{border-color:var(--c2);transform:translateY(-2px)}
+.btn.main{background:var(--c3);color:#0b1433;border-color:var(--c3)}
+.btn.sm{min-height:44px;padding:0 14px;font-size:14.5px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgb(79 193 198/.12);border:1px solid rgb(79 193 198/.4);color:var(--c2);font-weight:700;font-size:14.5px;margin-bottom:22px}
+.pill i,.chip i{width:9px;height:9px;border-radius:50%;background:var(--c2);flex:none}
+.role{font-family:"Red Hat Display";font-weight:500;font-size:clamp(20px,2.2vw,26px);color:var(--c2);margin:14px 0 16px}
+.where{color:var(--mute);margin-top:18px;font-size:15px}
+.me{position:relative;width:min(100%,430px);margin-inline:auto;aspect-ratio:4/5}
+.me .blob{position:absolute;inset:5% -5% -4% 7%;border-radius:36px;background:linear-gradient(140deg,var(--c1),var(--c2) 60%,var(--c3));transform:rotate(4deg)}
+.me img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;box-shadow:0 30px 60px rgb(0 0 0/.45)}
+.chip{position:absolute;background:#0e1a44;border:1px solid #2f3f86;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgb(0 0 0/.4);font-size:13px;line-height:1.3;color:var(--mute);text-decoration:none;cursor:pointer;transition:border-color .2s}
+.chip:hover{border-color:var(--c2)}
+.chip strong{font-family:"Red Hat Display";font-weight:800;font-size:24px;color:var(--c3)}
+.chip .aws{font-family:"Red Hat Display";font-weight:800;font-size:15px;color:#0b1433;background:var(--c3);border-radius:8px;padding:6px 8px}
+.chip.cd{color:var(--ink);font-weight:700}
+.ca{left:-16%;top:16%}.cb{right:-14%;top:62%}.cc{left:-12%;bottom:8%}.cd{right:4%;top:-3%}
+.cc strong{color:var(--c2)}
+@media(max-width:1100px){.ca{left:-6%}.cb{right:-6%}.cc{left:-4%}}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.me .blob{inset:5% -1% -4% 7%}.ca,.cc{left:-2px}.ca{top:8%}.cb{right:-2px;top:auto;bottom:24%}.cc{bottom:5%}.chip{font-size:12px;padding:8px 10px}.chip strong{font-size:20px}}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding-block:18px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:flex;gap:44px;width:max-content}
+.mq span{font-family:"Red Hat Display";font-weight:800;font-size:22px;color:#4a5a9a;white-space:nowrap}
+.mq span:nth-child(3n+1){color:#7f8cc4}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:16px}
+.tile{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .25s,border-color .25s;text-decoration:none}
+.tile:hover{transform:translateY(-4px);border-color:#3a4c96}
+.tile strong{font-family:"Red Hat Display";font-weight:800;font-size:clamp(34px,4vw,54px);line-height:1}
+.tile span{color:var(--mute);font-size:15px}
+.tile em{font-style:normal;font-size:13.5px;color:var(--c2);font-weight:700}
+.tile.big{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#1b2a72,#0f6c78)}
+.tile.big strong{font-size:clamp(46px,6vw,80px);white-space:nowrap}
+.tile.big span{color:#dbe3ff;font-size:17px;max-width:34ch}
+.tile.wide{grid-column:span 2}
+.spark{display:flex;align-items:end;gap:6px;height:64px}
+.spark i{flex:1;border-radius:6px 6px 2px 2px;background:rgb(255 255 255/.22)}
+.spark i:last-child{background:var(--c3)}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.big{grid-row:span 1}}
+@media(max-width:520px){.bento{grid-template-columns:minmax(0,1fr)}.tile.big,.tile.wide{grid-column:auto}}
+
+/* case explorer */
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.steps{display:grid;gap:8px}
+.steps button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:transparent;border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+.steps button b{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--bg3);color:var(--c3);font-family:"Red Hat Display";font-weight:800}
+.steps button span{font-family:"Red Hat Display";font-weight:700;font-size:17px}
+.steps button small{display:block;color:var(--mute);font-family:"Red Hat Text";font-weight:400;font-size:14px}
+.steps button[aria-selected=true]{background:var(--bg3);border-color:var(--c2)}
+.steps button[aria-selected=true] b{background:var(--c2);color:var(--bg)}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.panel h4{font-size:24px;margin-bottom:10px}
+.panel p{color:#d3d9f0}
+.panel ul{margin:12px 0 0;padding-left:20px;color:#d3d9f0}
+.panel li{margin:6px 0}
+.bars{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) minmax(0,60px);gap:12px;align-items:center;margin:9px 0;font-size:15px}
+.row .t{height:28px;border-radius:9px;background:var(--bg3);overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:9px}
+.row strong{font-family:"Red Hat Display";font-weight:800;font-size:20px;text-align:right}
+.note{color:var(--mute);font-size:13.5px;margin-top:12px}
+@media(max-width:860px){.case{grid-template-columns:minmax(0,1fr)}}
+
+/* projects */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.skill{font:700 14.5px "Red Hat Text",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{min-height:44px;font:16px "Red Hat Text",sans-serif;background:var(--bg2);border:1.5px solid var(--line);border-radius:999px;color:var(--ink);padding:0 18px;width:min(100%,280px)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:24px}
+.card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;grid-column:span 2;text-decoration:none;cursor:pointer;transition:transform .25s,border-color .25s}
+.card.wide{grid-column:span 3}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgb(79 193 198/.13),transparent 60%);opacity:0;transition:opacity .25s}
+.card:hover{transform:translateY(-4px);border-color:#3a4c96}
+.card:hover::before{opacity:1}
+.card[hidden]{display:none}
+.card .tag{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
+.card p{color:#d3d9f0}
+.card .hit{display:flex;align-items:baseline;gap:10px;margin-top:auto}
+.card .hit strong{white-space:nowrap;font-family:"Red Hat Display";font-weight:800;font-size:34px;line-height:1}
+.card .hit span{color:var(--mute);font-size:14px}
+.card .more{font-weight:700;color:var(--c2);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13.5px;padding:5px 11px;border-radius:999px;background:var(--bg3);color:#cfd6f2}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
+.empty{color:var(--mute);margin-top:18px}
+@media(max-width:1000px){.card,.card.wide{grid-column:span 3}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card,.card.wide{grid-column:1/-1}}
+
+/* dialogs */
+dialog{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--bg2);color:var(--ink);box-shadow:0 40px 100px rgb(0 0 0/.6)}
+dialog::backdrop{background:rgb(4 8 24/.78)}
+.dh{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--bg2);border-bottom:1px solid var(--line);z-index:1}
+.dh .sp{margin-right:auto;color:var(--mute);font-size:14px}
+.x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1}
+.x:hover{border-color:var(--c2)}
+.db{padding:clamp(20px,4vw,40px)}
+.db .tag{color:var(--c2);font-weight:700;font-size:14.5px}
+.db h3{font-size:clamp(28px,3.6vw,40px);margin:8px 0 12px}
+.db .sum{color:#d3d9f0;font-size:18px;max-width:64ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 6px}
+.kpis div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpis strong{display:block;font-family:"Red Hat Display";font-weight:800;font-size:28px;color:var(--c3);line-height:1.1}
+.kpis span{color:var(--mute);font-size:14px}
+.db h4{font-size:19px;margin:26px 0 10px}
+.db ul{margin:0;padding-left:20px;color:#d3d9f0}
+.db li{margin:6px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow span{padding:8px 12px;border-radius:12px;background:var(--bg3);font-weight:700;font-size:14px}
+.flow i{color:var(--c2);font-style:normal}
+
+/* repos */
+.repos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.repo{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--c2);transform:translateY(-3px)}
+.repo b{font-family:"Red Hat Display";font-size:16.5px;overflow-wrap:anywhere}
+.repo span{color:var(--mute);font-size:14px}
+.repo small{display:flex;align-items:center;gap:8px;color:#cfd6f2;font-size:13px;margin-top:auto}
+.repo small i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+@media(max-width:900px){.repos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.repos{grid-template-columns:minmax(0,1fr)}}
+/* skills */
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sk>div{border-top:3px solid var(--c);padding-top:16px}
+.sk h3{font-size:18px;margin-bottom:12px}
+.skill{min-height:38px;padding:0 13px;font-weight:500;font-size:14px;color:#cfd6f2;background:var(--bg3);border-color:transparent}
+.skill:hover,.skill[aria-pressed=true]{border-color:var(--c2);color:var(--ink)}
+.skill[aria-pressed=true]{background:rgb(79 193 198/.18)}
+.used{margin-top:26px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px dashed var(--line);color:var(--mute)}
+.used b{color:var(--ink)}
+.used .btn{margin:10px 8px 0 0}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.sk{grid-template-columns:minmax(0,1fr)}}
+
+/* timeline */
+.tl{display:grid;gap:12px}
+.job{border:1px solid var(--line);border-radius:var(--r);background:var(--bg2);overflow:hidden}
+.job summary{list-style:none;display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 32px;gap:20px;align-items:center;padding:20px 22px;cursor:pointer}
+.job summary::-webkit-details-marker{display:none}
+.job summary .when{color:var(--c2);font-weight:700;font-size:15px}
+.job summary .org{color:var(--mute);font-size:15px}
+.job summary .pm{font-size:26px;color:var(--mute);transition:transform .2s;text-align:center}
+.job[open] summary .pm{transform:rotate(45deg)}
+.job .in{padding:0 22px 22px calc(180px + 42px)}
+.job ul{margin:0;padding-left:18px;color:#d3d9f0}
+.job li{margin:5px 0}
+@media(max-width:700px){.job summary{grid-template-columns:minmax(0,1fr) 32px}.job summary .when{grid-column:1/-1}.job .in{padding:0 22px 22px}}
+
+/* research */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pub{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.pub .kk{font-size:13.5px;color:var(--c3);font-weight:700}
+.pub h3{font-size:18.5px;line-height:1.3}
+.pub .v{color:var(--mute);font-size:15px}
+.pub a{color:var(--c2);font-weight:700;text-decoration:none;margin-top:auto;padding-top:6px}
+.pub a:hover{text-decoration:underline}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.edu div{background:var(--bg2);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.edu strong{font-family:"Red Hat Display";font-weight:800;font-size:28px;color:var(--c2);display:block}
+.edu h3{font-size:18px;margin:8px 0 4px;line-height:1.25}
+.edu span{color:var(--mute);font-size:15px}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.certs a,.certs span{padding:9px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:14.5px;text-decoration:none}
+.certs a{border-color:var(--c3);color:var(--c3);font-weight:700}
+@media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{background:linear-gradient(120deg,var(--c1),#2a3fb8 45%,#1f8f9a)}
+.contact h2{font-size:clamp(34px,5vw,62px);max-width:16ch}
+.contact .lead{color:#e4e9ff}
+.contact .btn{background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.4)}
+.contact .btn.main{background:var(--c3);color:#0b1433;border-color:var(--c3)}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.roles span{padding:8px 14px;border-radius:999px;background:rgb(255 255 255/.14);font-weight:700;font-size:14.5px}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;max-width:1240px;margin-inline:auto}
+
+/* command palette + toast + back to top */
+#cmd{width:min(620px,calc(100% - 24px));margin-top:12vh}
+#cmd input{width:100%;font:18px "Red Hat Text",sans-serif;padding:20px 22px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);outline:none}
+#cl{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+#cl button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:transparent;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
+#cl button:hover,#cl button.sel{background:var(--bg3)}
+#cl small{color:var(--mute)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--c3);color:#0b1433;font-weight:700;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:30;max-width:calc(100% - 32px)}
+#toast.on{transform:translate(-50%,0)}
+#top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--bg3);border:1px solid var(--line);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9;font-size:20px}
+#top.on{opacity:1;pointer-events:auto}
+
+@media(prefers-reduced-motion:no-preference){
+ .pill i{animation:ping 2s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgb(79 193 198/.6)}70%,100%{box-shadow:0 0 0 10px rgb(79 193 198/0)}}
+ .chip{animation:bob 6s ease-in-out infinite}.cb{animation-delay:-2s}.cc{animation-delay:-4s}.cd{animation-delay:-1s}@keyframes bob{50%{transform:translateY(-8px)}}
+ .mq div{animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+ .mq:hover div{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav><div class="wrap">
+ <a class="me-s" href="#top-anchor"><img src="portrait.jpg" alt="">Soham Navale</a>
+ <div class="links" id="links">
+  <a href="#impact">Impact</a><a href="#case">Case study</a><a href="#work">Projects</a><a href="#code">GitHub</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#research">Research</a>
+ </div>
+ <button class="btn sm" id="open-cmd" type="button" aria-label="Search the site">Search <span class="k">⌘K</span></button>
+ <a class="btn sm main" href="Soham_Navale_CV.pdf" download>CV</a>
+</div></nav>
+
+<header class="band" id="top-anchor"><div class="wrap hero">
+ <div>
+  <div class="pill"><i></i>Open to AI/ML &amp; GenAI engineering roles</div>
+  <h1>Soham Navale</h1>
+  <p class="role">AI/ML Engineer · Data Scientist</p>
+  <p class="lead" style="margin-top:0">I build LLM systems that read messy real-world documents, forecasting models that beat strong baselines, and the tested pipelines that put them into production. Agricultural engineer by training, with an M.Tech in AI &amp; Machine Learning.</p>
+  <div class="btns">
+   <a class="btn main" href="#work">Explore projects</a>
+   <button class="btn" type="button" id="copy-mail">Copy email</button>
+   <a class="btn" href="http://linkedin.com/in/soham-navale-572bab298" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn" href="http://github.com/sohamnav" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="where">Pune, Maharashtra · <a href="https://medium.com/@2020sohamnavale" target="_blank" rel="noopener">Medium</a> · <a href="mailto:2020sohamnavale@gmail.com">2020sohamnavale@gmail.com</a></p>
+ </div>
+ <div class="me">
+  <div class="blob"></div>
+  <img src="portrait.jpg" alt="Portrait of Soham Navale" width="716" height="895">
+  <a class="chip ca" href="#p-fcl"><strong>84%</strong><span>held-out accuracy<br>LLM extraction</span></a>
+  <a class="chip cb" href="https://www.credly.com/badges/104c7a5b-2df5-4eb5-b9a5-b99b57c6f91f" target="_blank" rel="noopener"><b class="aws">AWS</b><span>Certified Solutions<br>Architect – Associate</span></a>
+  <a class="chip cc" href="#research"><strong>2 + 2</strong><span>papers +<br>patent applications</span></a>
+  <a class="chip cd" href="#skills"><i></i>LLMs · Forecasting · MLOps</a>
+ </div>
+</div></header>
+
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section class="band" id="impact"><div class="wrap">
+ <div class="head"><div><h2>Impact at a glance</h2><p class="lead">Click any tile to open the project behind the number.</p></div></div>
+ <div class="bento">
+  <a class="tile big" href="#p-fcl"><em>LLM payment-proof extraction</em><strong>30% → 84%</strong><span>tickets fully correct on a held-out set, with the production model. 90% of payments read correctly.</span></a>
+  <a class="tile" href="#p-pdf"><em>Document intelligence</em><strong style="color:var(--c3)">3.3–3.8×</strong><span>lower LLM cost per page</span></a>
+  <a class="tile" href="#p-energy"><em>Energy forecasting</em><strong style="color:var(--c2)">2.3 MW</strong><span>RMSE, 18% better than ARIMA/XGBoost</span></a>
+  <a class="tile wide" href="#p-fin"><em>Reconciliation pipelines</em><div class="spark" aria-hidden="true"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:82%"></i><i style="height:99%"></i></div><span><b style="color:var(--ink);font-size:22px">98.9%</b> repayment-schedule match · 358 tests</span></a>
+  <a class="tile" href="#p-manifest"><em>Manifest web app</em><strong>30+</strong><span>carrier layouts parsed, 110+ e2e checks</span></a>
+  <a class="tile" href="#research"><em>Research</em><strong>2 + 2</strong><span>papers + published patent applications</span></a>
+  <a class="tile wide" href="#work"><em>Engineering habit</em><strong>650+</strong><span>automated tests written across my TBX projects</span></a>
+ </div>
+</div></section>
+
+<section class="band alt" id="case"><div class="wrap">
+ <div class="head"><div><h2>Case study: fixing a production LLM extractor</h2><p class="lead">A lender's foreclosure team relied on an LLM to read payment proofs, and it got most tickets wrong. Step through how I took it from 30% to 84%.</p></div>
+  <button class="btn" type="button" data-open="fcl">Full case study</button></div>
+ <div class="case">
+  <div class="steps" id="steps" role="tablist" aria-label="Case study steps"></div>
+  <div class="panel" role="tabpanel" id="step-panel" aria-live="polite">
+   <div id="step-body"></div>
+   <div class="bars">
+    <div class="row"><span>Before</span><div class="t"><i style="width:30%;background:#4a5a9a"></i></div><strong>30%</strong></div>
+    <div class="row"><span>After</span><div class="t"><i style="width:84%;background:linear-gradient(90deg,var(--c1),var(--c2))"></i></div><strong style="color:var(--c2)">84%</strong></div>
+    <div class="row"><span>Payments</span><div class="t"><i style="width:90%;background:linear-gradient(90deg,var(--c2),var(--c3))"></i></div><strong style="color:var(--c3)">90%</strong></div>
+    <p class="note">Tickets fully correct: the audited baseline vs a held-out set never used for tuning, with the production model.</p>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+ <div class="head"><div><h2>Projects</h2><p class="lead">Production work from TBX (TransBnk) and KONE, plus M.Tech and personal projects with code on GitHub. Client names are left out. Open any card for the full story.</p></div></div>
+ <div class="tools"><div class="tabs" id="tabs" role="group" aria-label="Filter projects"></div><input class="search" id="find" type="search" placeholder="Search projects or tools" aria-label="Search projects or tools"></div>
+ <div class="grid" id="cards"></div>
+ <p class="empty" id="none" hidden>No project matches that search.</p>
+</div></section>
+
+<section class="band alt" id="code"><div class="wrap">
+ <div class="head"><div><h2>On GitHub</h2><p class="lead">Public repositories: ML notebooks, GenAI apps, and the Terraform, Jenkins and Ansible code behind my cloud work.</p></div>
+  <a class="btn" href="https://github.com/sohamnav?tab=repositories" target="_blank" rel="noopener">All repositories ↗</a></div>
+ <div class="repos" id="repos"></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+ <div class="head"><div><h2>Skills</h2><p class="lead">Click a skill to see the projects where I used it.</p></div></div>
+ <div class="sk" id="sk"></div>
+ <div class="used" id="used">Pick a skill above.</div>
+</div></section>
+
+<section class="band alt" id="experience"><div class="wrap">
+ <div class="head"><div><h2>Experience</h2><p class="lead">Expand a role for details and its projects.</p></div></div>
+ <div class="tl" id="jobs"></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+ <div class="head"><div><h2>Research &amp; patents</h2><p class="lead">Two peer-reviewed papers and two published Indian patent applications.</p></div></div>
+ <div class="two" id="pubs"></div>
+</div></section>
+
+<section class="band alt" id="education"><div class="wrap">
+ <div class="head"><div><h2>Education &amp; certificates</h2></div></div>
+ <div class="edu">
+  <div><strong>8.07 GPA</strong><h3>M.Tech, Artificial Intelligence and Machine Learning</h3><span>Symbiosis Institute of Technology, Pune · 2025</span></div>
+  <div><strong>68%</strong><h3>PG-Diploma, Big Data Analytics</h3><span>IACSD, Pune · 2022</span></div>
+  <div><strong>7.78 GPA</strong><h3>B.Tech, Agricultural Engineering</h3><span>Dr. Balasaheb Sawant Konkan Krishi Vidyapeeth, Dapoli · 2021</span></div>
+ </div>
+ <div class="certs">
+  <a href="https://www.credly.com/badges/104c7a5b-2df5-4eb5-b9a5-b99b57c6f91f" target="_blank" rel="noopener">AWS Certified Solutions Architect – Associate (2025) ↗</a>
+  <span>Machine Learning Pipelines with Azure ML Studio (2022)</span>
+  <span>Power BI Essential Training (2023)</span>
+  <span>Tableau Essential Training (2023)</span>
+  <span>Generative AI: The Evolution of Thoughtful Online Search (2023)</span>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <h2>Let's build something useful.</h2>
+ <p class="lead">Email is the quickest way to reach me.</p>
+ <div class="roles"><span>AI/ML Engineer</span><span>GenAI / LLM Engineer</span><span>Data Scientist</span><span>MLOps Engineer</span></div>
+ <div class="btns">
+  <a class="btn main" href="mailto:2020sohamnavale@gmail.com">Email me</a>
+  <button class="btn" type="button" id="copy-mail2">Copy email</button>
+  <a class="btn" href="http://linkedin.com/in/soham-navale-572bab298" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="btn" href="Soham_Navale_CV.pdf" download>Download CV (PDF)</a>
+ </div>
+</div></section>
+
+<footer><span>© 2026 Soham Navale · Pune, India</span><span>Press <span class="k">⌘K</span> or <span class="k">/</span> to search</span></footer>
+
+<dialog id="dlg" aria-labelledby="d-title">
+ <div class="dh"><button class="x" type="button" id="d-prev" aria-label="Previous project">‹</button><button class="x" type="button" id="d-next" aria-label="Next project">›</button><span class="sp" id="d-pos"></span><button class="x" type="button" id="d-close" aria-label="Close">×</button></div>
+ <div class="db" id="d-body"></div>
+</dialog>
+
+<dialog id="cmd" aria-label="Search the site">
+ <input id="q" type="text" placeholder="Jump to a project, section or action…" autocomplete="off">
+ <ul id="cl"></ul>
+</dialog>
+
+<div id="toast" role="status"></div>
+<button id="top" type="button" aria-label="Back to top">↑</button>
+
+<script>
+{
+const C = ["#3b4fd8","#4fc1c6","#f7e463","#e8452c"];
+const $ = (s) => document.querySelector(s);
+
+const P = [
+ { id:"fcl", cat:"genai", wide:1, c:C[2], t:"LLM payment-proof extraction", tag:"TBX · loan foreclosures",
+   d:"Took over a production LLM pipeline that reads cheques, deposit slips and UTR proofs, found why it failed, and rebuilt it to 84% fully correct tickets on unseen data.",
+   hit:["30% → 84%","tickets fully correct"], s:["Gemini Flash-Lite","Databricks","Python","Prompt engineering"],
+   sum:"A lender's foreclosure desk used an LLM pipeline to read customers' payment proofs and confirm loan closures. An audit showed it got only 11 of 37 tickets fully right.",
+   kpi:[["84%","tickets fully correct (36/43, held-out)"],["90%","payments read correctly (55/61)"],["6 of 7","wrong tickets flagged automatically"],["48","offline integration tests"]],
+   flow:["Salesforce case","Attachments","LLM extraction","Dedupe + checks","LMS statement API","AWS S3 bank recon"],
+   prob:["Cheques plus deposit slips for the same payment were counted twice","Shared deposit slips leaked other customers' loans into a ticket","A second cheque in a multi-page PDF was missed","HEIC phone photos were not handled"],
+   did:["Audited every ticket against its attachments, not just the reviewer sheet","Rebuilt the prompt over 24 versions: MICR-line rules, per-field evidence and status","Added post-processing: cross-file deduplication and focused re-reads of uncertain cheques","Kept a train set (64 tickets) and a held-out set (43) that was never used for tuning","Integrated it as a drop-in module; failing tickets are held for review instead of stopping the run"] },
+ { id:"pdf", cat:"genai", wide:1, c:C[1], t:"Document intelligence: PDF to Excel", tag:"TBX · invoices & statements",
+   d:"A schema-free pipeline that turns scanned or digital invoices into one structured Excel sheet, at 3.3–3.8× lower LLM cost per page.",
+   hit:["3.3–3.8×","cheaper per page · 297 tests"], s:["Gemini 3.5 Flash","LiteLLM","Python","Tesseract"],
+   sum:"Finance teams receive invoices and transactional PDFs in every layout, some scanned and some sideways. Downstream systems need one clean sheet.",
+   kpi:[["3.3–3.8×","lower LLM cost per page"],["−81%","completion tokens"],["−46%","truncate-and-retry waste"],["297","automated tests"]],
+   flow:["PDF","Page render","Tesseract orientation","Gemini → JSON tables","Cross-page merge","Excel"],
+   prob:["Layouts vary from document to document, so fixed templates break","Rotated scans confuse extraction","Long pages truncated mid-answer, wasting calls"],
+   did:["Generic schema: any number of tables with headers, rows and footer context","Real orientation detection with Tesseract OSD","Merged tables across pages into a single records sheet","Tuned reasoning effort and calibrated chunk sizes from measured token usage","Benchmarked Docling and pdfplumber: Docling took 14 s/page on CPU and pdfplumber missed tables in 3 of 8 files, so the LLM route stayed"] },
+ { id:"manifest", cat:"eng", c:C[0], t:"Manifest reconciliation web app", tag:"TBX · shipping logistics",
+   d:"Extraction engine for 30+ carrier manifest layouts that reconciles containers with depot gate-in records.",
+   hit:["110+","Playwright e2e checks"], s:["React","TypeScript","FastAPI","MySQL","Playwright"],
+   sum:"A container line had to match the containers on shipping manifests (PDF/XLS, in each carrier's own layout) against depot gate-in and gate-out records.",
+   kpi:[["30+","manifest layouts parsed"],["110+","end-to-end checks per release"],["209/209","container numbers pass ISO 6346 check digits in an audit"],["23","annotated screenshots in the user guide"]],
+   flow:["Upload manifest","pdf.js text","Layout rules","Normalised columns","Match gate-ins","Recon report"],
+   prob:["Every carrier prints manifests differently","Watermarks, clauses and letterheads pollute the data","Clients upload the same file twice"],
+   did:["TypeScript engine that captures every table and labelled value, columns named from the file's own headers","Removed watermarks and boilerplate; merged header variants into one column","FastAPI + SQLAlchemy + MySQL backend with row-level de-duplication","Playwright suites for duplicates, date windows and parser regressions","Shipped to the client sandbox with a user guide and issue tracker"] },
+ { id:"fin", cat:"eng", c:C[3], t:"Financial reconciliation pipelines", tag:"TBX · NBFC & banking",
+   d:"Automated loan-schedule and UPI/IMPS reconciliations into audit-ready Excel, guarded by a regression harness.",
+   hit:["98.9%","schedule match · 358 tests"], s:["Python","pandas","MySQL","pytest","AWS S3"],
+   sum:"Lending partners and a bank needed daily reconciliations of loan disbursements, repayment schedules and UPI/IMPS channels, built from messy Excel exports.",
+   kpi:[["98.9%","repayment-schedule match"],["358","tests, ~80% line coverage"],["6.3 GB","out-of-memory failure fixed"],["~6 min","full run time"]],
+   flow:["Partner files","Structure detection","Derived fields","Matching rules","Exceptions","Audit-ready Excel"],
+   prob:["Input files change shape: preamble rows, merged headers, junk rows","Silent drops of whole files are invisible in the output","Full runs crashed out of memory"],
+   did:["Content-based detection of file formats instead of assuming fixed layouts","Every figure derived from the data, never typed in; missing constants fail loudly","Regression harness comparing every partner's output with production references","Profiled hot spots and fixed the memory blow-up","Prod-readiness checks and rollback SQL before release"] },
+ { id:"energy", cat:"ml", c:C[1], t:"Energy consumption forecasting", tag:"KONE · paper & patent",
+   d:"Stacked LSTM/GRU models on weather, economic and seasonal data, served in real time.",
+   hit:["2.3 MW","RMSE · 18% better"], s:["LSTM/GRU","Optuna","MLflow","FastAPI","Python"],
+   sum:"Forecast energy demand accurately enough to plan ahead, and keep the model fresh as new data arrives.",
+   kpi:[["2.3 MW","RMSE"],["18%","better than ARIMA/XGBoost"],["1","paper in Discover Applied Sciences (Springer)"],["1","published patent application"]],
+   flow:["Weather + calendar data","Temporal features","LSTM/GRU","Optuna tuning","MLflow registry","FastAPI"],
+   prob:["Classic models missed non-linear seasonal effects","Random splits leak future data into training"],
+   did:["Stacked LSTM/GRU models with engineered temporal features","Time-series cross-validation to prevent leakage","Hyper-parameter search with Optuna","Automated retraining and versioning with MLflow","Real-time inference behind FastAPI"] },
+ { id:"genai", cat:"genai", wide:1, c:C[2], t:"RAG search & multi-agent HR assistant", tag:"KONE · GenAI",
+   d:"LangChain RAG for enterprise Q&A, in-house LLM/SLM summarisation, and a CrewAI/LangGraph resume-screening system.",
+   hit:["In-house","LLMs replaced paid APIs"], s:["LangChain","CrewAI","LangGraph","Ollama","HuggingFace","RAG"],
+   sum:"Bring generative AI into everyday enterprise work without depending on costly third-party APIs.",
+   kpi:[["RAG","semantic search + context-aware Q&A"],["LLM/SLM","summaries, sentiment, keywords"],["Multi-agent","resume ↔ job matching"]],
+   flow:["Documents","Embeddings","Retriever","LLM","Answer with context"],
+   prob:["Search across internal documents was keyword-only","Paid APIs were costly for summarisation","Resume screening was manual"],
+   did:["Built RAG pipelines in LangChain with careful prompt design","Deployed LLM/SLM models for real-time summarisation, sentiment and keyword extraction","Created a CrewAI/LangGraph multi-agent system that matches resumes to job descriptions"] },
+ { id:"cloud", cat:"cloud", wide:1, c:C[0], t:"Cloud infrastructure & CI/CD", tag:"TBX · cloud engineering",
+   d:"AWS infrastructure as code, Jenkins pipelines for Kubernetes deployments, security hardening and cost rightsizing.",
+   hit:["AWS SAA","certified architect"], s:["AWS","Terraform","Helm","Kubernetes","Jenkins","Docker"],
+   sum:"Stand up and run the cloud platform for ML and data services safely and cheaply.",
+   kpi:[["IaC","VPC, EC2, S3, RDS, EKS"],["CI/CD","GitHub → Jenkins → K8s"],["Least privilege","IAM + Kubernetes RBAC"]],
+   flow:["Git push","Webhook","Jenkins build","Docker image","Helm","EKS"],
+   prob:["Manual infrastructure is slow and drifts","Over-provisioned resources cost money"],
+   did:["Automated AWS infrastructure with Terraform and Helm","Built Jenkins pipelines with GitHub webhooks for Docker/Kubernetes deployments","Implemented IAM, RBAC, network segmentation and least-privilege access","Cut costs with EC2 rightsizing, S3 lifecycle policies and EKS tuning","Public Terraform code: an EKS cluster deployed through a Jenkins pipeline, and a VPC + Jenkins + RDS stack with S3 state and DynamoDB locking"],
+   links:[["EKS with Terraform + Jenkins","https://github.com/sohamnav/Terraform-eks-cluster-deployment"],["VPC + Jenkins + RDS","https://github.com/sohamnav/Terraform-Vpc-Jenkins-DB-RDS"],["Terraform automation via Jenkinsfile","https://github.com/sohamnav/Terraform-Automation-using-Jenkins"],["Ansible playbooks","https://github.com/sohamnav/Ansible-Playbooks"]] },
+ { id:"capsule", cat:"ml", c:C[3], t:"Capsule endoscopy image classification", tag:"M.Tech · medical imaging",
+   d:"Transfer-learning DenseNet121 that sorts capsule-endoscopy frames of the GI tract into 14 classes.",
+   hit:["94.9%","validation accuracy · AUC 0.998"], s:["TensorFlow","Keras","DenseNet","CNNs","Python"],
+   sum:"A capsule endoscopy produces tens of thousands of frames per patient. Classifying them automatically helps doctors reach the abnormal findings faster.",
+   kpi:[["94.9%","validation accuracy"],["0.998","validation AUC"],["96.4% / 93.9%","precision / recall"],["47,238","images across 14 classes"]],
+   flow:["Endoscopy frames","Resize to 256×256","DenseNet121 (ImageNet)","14-class head","Evaluation"],
+   prob:["Reviewing every frame by hand is slow","Many of the 14 classes look alike"],
+   did:["Built the image pipeline with Keras data generators: 37,783 training and 9,455 validation images","Fine-tuned an ImageNet-pretrained DenseNet121 with a new classification head","Tracked accuracy, AUC, precision and recall per epoch and logged every run","Related research: my IJISAE paper on classifying GI abnormalities with CNNs"],
+   links:[["Code on GitHub","https://github.com/sohamnav/Capsule-Endoscopy-"]] },
+ { id:"pump", cat:"ml", c:C[1], t:"Water-pump predictive maintenance", tag:"M.Tech · industrial IoT · patent",
+   d:"One multi-task neural network that classifies pump status and predicts remaining useful life from sensor data.",
+   hit:["99.7%","status accuracy on the test split"], s:["TensorFlow","Keras","scikit-learn","pandas","Python"],
+   sum:"Unplanned pump failures stop production. Predicting a pump's status and its remaining useful life (RUL) from sensor readings lets maintenance be planned before it breaks.",
+   kpi:[["99.7%","status accuracy on the test split"],["2-in-1","shared network with status and RUL heads"],["1","related published patent application"]],
+   flow:["Sensor readings","Cleaning + time features","RUL label imputation","Multi-task network","Status + RUL"],
+   prob:["Sensor data had gaps and completely empty columns","RUL labels were missing for part of the data","Two related targets usually need two separate models"],
+   did:["Cleaned the sensor data and extracted date and time features","Compared regression models to fill in missing RUL labels","Built a Keras multi-task model: shared layers feeding a status classifier and an RUL regressor","Trained with learning-rate scheduling and tracked precision, recall, AUC, MAE and RMSE","Related: Indian Patent Application No. 202521096990 on predicting water-pump RUL and machine status"],
+   links:[["Code on GitHub","https://github.com/sohamnav/Multi-Task-Model-for-Fault-Status-Classification-and-RUL-Prediction-of-Water-Pumps"]] },
+ { id:"churn", cat:"ml", c:C[0], t:"Telecom churn prediction app", tag:"Personal project · 2022",
+   d:"Churn classifier with class rebalancing and tuned ensembles, served through a Flask web app set up for AWS EC2.",
+   hit:["92.9%","ROC AUC · 88.4% accuracy"], s:["scikit-learn","XGBoost","imbalanced-learn","Flask","AWS"],
+   sum:"A telecom operator loses revenue when customers leave. The goal was to spot likely churners early so retention offers reach them in time.",
+   kpi:[["92.9%","ROC AUC (random forest)"],["88.4%","accuracy"],["~26% → ~90%","F1 after rebalancing"],["4","algorithms compared"]],
+   flow:["Customer data","EDA + preprocessing","Class rebalancing","RF · XGBoost · KNN · DT","Flask app"],
+   prob:["Churners are a minority, so plain models look accurate while missing them","On the raw data the models reached only 12–28% F1"],
+   did:["Explored and cleaned the data, then standardised the features","Rebalanced the classes with imbalanced-learn","Tuned random forest, XGBoost, KNN and decision tree with grid search","Wrapped the best model in a Flask web app, with setup notes for AWS EC2"],
+   links:[["Code on GitHub","https://github.com/sohamnav/Telecom-Customer-Churn-Retention"]] },
+ { id:"ayur", cat:"genai", wide:1, c:C[2], t:"Ayurveda Q&A chatbot", tag:"M.Tech · GenAI web app",
+   d:"A Streamlit web app that answers questions about Ayurveda with an OpenAI chat model.",
+   hit:["Streamlit","deployed web app"], s:["OpenAI API","Streamlit","Python","Prompt engineering"],
+   sum:"Answer everyday questions about Ayurveda through a simple chat-style web page.",
+   kpi:[["GPT-3.5","OpenAI chat model"],["Streamlit","web front end"],["Cloud","Streamlit Community Cloud"]],
+   flow:["User question","Domain prompt","OpenAI chat model","Answer in the app"],
+   prob:["Ayurveda information is scattered and hard to search"],
+   did:["Built a question-answering web app in Streamlit","Called the OpenAI chat API with a domain prompt","Kept the API key in Streamlit secrets instead of the code","Deployed it on Streamlit Community Cloud"],
+   links:[["Code on GitHub","https://github.com/sohamnav/Ayurvedic_ChatBox"],["Open the app","https://ayurvedic-chatbot-web.streamlit.app/"]] },
+ { id:"mapreduce", cat:"genai", wide:1, c:C[1], t:"Map-reduce document summarisation", tag:"M.Tech · NLP",
+   d:"A LangChain pipeline that summarises long document sets with the map-reduce pattern.",
+   hit:["Map-reduce","LLM summarisation"], s:["LangChain","OpenAI API","Python"],
+   sum:"Long documents don't fit into one LLM prompt. Map-reduce summarises each chunk first, then combines the partial summaries into one.",
+   kpi:[["LangChain","chains + text splitters"],["OpenAI","LLM backend"]],
+   flow:["Documents","Text splitter","Map: summarise chunks","Reduce: combine","Final summary"],
+   prob:["Document sets exceed the model's context window"],
+   did:["Loaded and split documents with LangChain text splitters","Built the map and reduce chains on OpenAI models","Documented the approach in a written report"],
+   links:[["Code on GitHub","https://github.com/sohamnav/NLP_Map-Reduce-RAG-technique"]] },
+];
+
+/* marquee */
+const stack = ["Python","PyTorch","TensorFlow","LangChain","LangGraph","CrewAI","Gemini","HuggingFace","Databricks","AWS","Terraform","Kubernetes","Docker","MLflow","FastAPI","React","TypeScript","PostgreSQL","Playwright","pytest"];
+$("#mq").innerHTML = [...stack, ...stack].map(x => `<span>${x}</span>`).join("");
+
+/* project cards (links, so each has a shareable URL) */
+const cards = $("#cards");
+cards.innerHTML = P.map(k => `
+ <a class="card${k.wide?' wide':''}" href="#p-${k.id}" id="card-${k.id}">
+  <span class="ico" style="background:${k.c}22"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" fill="${k.c}"/><rect x="12" y="2" width="8" height="8" rx="2" fill="${k.c}" opacity=".55"/><rect x="2" y="12" width="8" height="8" rx="2" fill="${k.c}" opacity=".55"/><rect x="12" y="12" width="8" height="8" rx="2" fill="${k.c}"/></svg></span>
+  <div><h3>${k.t}</h3><span class="tag">${k.tag}</span></div>
+  <p>${k.d}</p>
+  <div class="chips">${k.s.map(x=>`<span>${x}</span>`).join("")}</div>
+  <div class="hit"><strong style="color:${k.c}">${k.hit[0]}</strong><span>${k.hit[1]}</span></div>
+  <span class="more">Open case study →${k.links ? ' <span style="color:var(--mute);font-weight:500">· code on GitHub</span>' : ""}</span>
+ </a>`).join("");
+
+const tabs = [["all","All"],["genai","Generative AI"],["ml","Machine learning"],["eng","Engineering"],["cloud","Cloud"],["gh","Code on GitHub"]];
+let cat = "all";
+$("#tabs").innerHTML = tabs.map(([k,l],i) => `<button type="button" id="tab-${k}" data-k="${k}" aria-pressed="${i===0}">${l}</button>`).join("");
+const applyFilter = () => {
+ const q = $("#find").value.trim().toLowerCase(); let n = 0;
+ P.forEach(k => {
+  const hay = (k.t + " " + k.d + " " + k.s.join(" ") + " " + k.tag).toLowerCase();
+  const show = (cat === "all" || k.cat === cat || (cat === "gh" && k.links)) && (!q || hay.includes(q));
+  $("#card-" + k.id).hidden = !show; n += show;
+ });
+ $("#none").hidden = n > 0;
+};
+$("#tabs").addEventListener("click", e => {
+ const b = e.target.closest("button"); if (!b) return;
+ cat = b.dataset.k;
+ $("#tabs").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+ applyFilter();
+});
+$("#find").addEventListener("input", applyFilter);
+cards.addEventListener("pointermove", e => {
+ const c = e.target.closest(".card"); if (!c) return;
+ const r = c.getBoundingClientRect();
+ c.style.setProperty("--x", (e.clientX - r.left) + "px"); c.style.setProperty("--y", (e.clientY - r.top) + "px");
+});
+
+/* project dialog with deep links (#p-id) */
+const dlg = $("#dlg"); let cur = 0;
+const render = (i) => {
+ const k = P[i]; cur = i;
+ $("#d-pos").textContent = `${i+1} of ${P.length}`;
+ $("#d-body").innerHTML = `
+  <div class="tag">${k.tag}</div>
+  <h3 id="d-title">${k.t}</h3>
+  <p class="sum">${k.sum}</p>
+  <div class="kpis">${k.kpi.map(([a,b]) => `<div><strong>${a}</strong><span>${b}</span></div>`).join("")}</div>
+  <h4>How it flows</h4>
+  <div class="flow">${k.flow.map(x=>`<span>${x}</span>`).join('<i aria-hidden="true">→</i>')}</div>
+  <h4>The problem</h4><ul>${k.prob.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <h4>What I did</h4><ul>${k.did.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <h4>Stack</h4><div class="chips">${k.s.map(x=>`<span>${x}</span>`).join("")}</div>
+  ${k.links ? `<h4>Code &amp; links</h4><div class="btns" style="margin-top:0">${k.links.map(([l,u]) => `<a class="btn sm" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>` : ""}`;
+ dlg.scrollTop = 0;
+};
+const openP = (id) => {
+ const i = P.findIndex(k => k.id === id); if (i < 0) return;
+ if ($("#cmd").open) $("#cmd").close();
+ render(i);
+ if (!dlg.open) dlg.showModal();
+ history.replaceState(null, "", "#p-" + id);
+};
+const closeP = () => { if (dlg.open) dlg.close(); };
+dlg.addEventListener("close", () => { if (location.hash.startsWith("#p-")) history.replaceState(null, "", location.pathname + location.search); });
+dlg.addEventListener("click", e => { if (e.target === dlg) closeP(); });
+$("#d-close").addEventListener("click", closeP);
+$("#d-prev").addEventListener("click", () => openP(P[(cur + P.length - 1) % P.length].id));
+$("#d-next").addEventListener("click", () => openP(P[(cur + 1) % P.length].id));
+dlg.addEventListener("keydown", e => {
+ if (e.key === "ArrowRight") $("#d-next").click();
+ if (e.key === "ArrowLeft") $("#d-prev").click();
+});
+document.addEventListener("click", e => {
+ const a = e.target.closest('a[href^="#p-"]');
+ if (a) { e.preventDefault(); openP(a.getAttribute("href").slice(3)); return; }
+ const o = e.target.closest("[data-open]");
+ if (o) openP(o.dataset.open);
+});
+const fromHash = () => { if (location.hash.startsWith("#p-")) openP(location.hash.slice(3)); };
+window.addEventListener("hashchange", fromHash);
+
+/* case study explorer */
+const steps = [
+ ["Audit","Checked every ticket against its attachments",
+  "I re-checked all 37 tickets against the actual attachments instead of trusting the reviewer sheet. Only 11 were fully correct, and 22 had the wrong total.", ["Baseline: 11 of 37 tickets fully correct","22 tickets with wrong totals"]],
+ ["Root causes","Found why it failed",
+  "The failures clustered into a few repeatable patterns, ranked by how many tickets each one broke.", ["Duplicate counting: a cheque and its deposit slip counted as two payments","Shared deposit slips leaking other customers' loans","A second cheque missed inside multi-page PDFs","HEIC phone photos not handled"]],
+ ["Rebuild","New prompt + post-processing",
+  "Over 24 versions I rewrote the prompt and added deterministic post-processing around the model.", ["Cross-file deduplication of the same payment","MICR-line re-reads for uncertain cheque numbers","Per-field evidence and status for every value"]],
+ ["Validate","Held-out set, never tuned on",
+  "Every change was scored on a 64-ticket training set. A separate 43-ticket held-out set was used only to measure, never to tune.", ["36 of 43 held-out tickets fully correct (84%)","55 of 61 payments correct (90%)","6 of the 7 wrong tickets flagged for review"]],
+ ["Ship","Into the client's RPA workflow",
+  "The extractor drops into the existing automation by changing one name, and bad tickets are held instead of failing the run.", ["Salesforce → LLM → LMS statement API → AWS S3 bank recon","Failing tickets held for human review","48 offline tests"]],
+];
+const st = $("#steps");
+st.innerHTML = steps.map(([h,s],i) => `<button type="button" role="tab" id="step-${i}" aria-selected="${i===0}" aria-controls="step-panel" data-i="${i}"><b>${i+1}</b><span>${h}<small>${s}</small></span></button>`).join("");
+const showStep = (i) => {
+ const [h,,p,l] = steps[i];
+ st.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.i == i));
+ $("#step-body").innerHTML = `<h4>${i+1}. ${h}</h4><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+};
+st.addEventListener("click", e => { const b = e.target.closest("button"); if (b) showStep(+b.dataset.i); });
+st.addEventListener("keydown", e => {
+ const i = [...st.children].indexOf(document.activeElement); if (i < 0) return;
+ const n = e.key === "ArrowDown" ? i + 1 : e.key === "ArrowUp" ? i - 1 : -1;
+ if (n >= 0 && n < steps.length) { e.preventDefault(); st.children[n].focus(); showStep(n); }
+});
+showStep(0);
+
+/* skills → projects */
+const SK = [
+ ["Generative AI", C[2], ["Prompt engineering","RAG","LangChain","LangGraph","CrewAI","LiteLLM","Gemini","Databricks","HuggingFace","Ollama","OpenAI API","Streamlit"]],
+ ["Machine learning", C[1], ["LSTM/GRU","CNNs","DenseNet","Keras","scikit-learn","XGBoost","imbalanced-learn","Optuna","MLflow","Tesseract","PyTorch","TensorFlow","Time-series","YOLOv8","OpenCV"]],
+ ["Cloud & MLOps", C[0], ["AWS","Terraform","Helm","Kubernetes","Docker","Jenkins","FastAPI","Flask","Ansible","DVC","GitHub Actions","Kafka"]],
+ ["Engineering", C[3], ["Python","TypeScript","React","pandas","pytest","Playwright","MySQL","PostgreSQL","SQL"]],
+];
+const uses = (s) => P.filter(k => k.s.some(x => x.toLowerCase().includes(s.toLowerCase())) || (s === "Time-series" && k.id === "energy") || (s === "Ansible" && k.id === "cloud"));
+$("#sk").innerHTML = SK.map(([h,c,l]) => `<div style="--c:${c}"><h3>${h}</h3><div class="chips">${l.map(x => `<button type="button" class="skill" aria-pressed="false" data-s="${x}">${x}</button>`).join("")}</div></div>`).join("");
+$("#sk").addEventListener("click", e => {
+ const b = e.target.closest(".skill"); if (!b) return;
+ $("#sk").querySelectorAll(".skill").forEach(x => x.setAttribute("aria-pressed", x === b));
+ const s = b.dataset.s, u = uses(s);
+ $("#used").innerHTML = u.length
+  ? `<b>${s}</b> appears in ${u.length} project${u.length>1?"s":""}:<br>` + u.map(k => `<button type="button" class="btn sm" data-open="${k.id}">${k.t} →</button>`).join("")
+  : s === "CNNs" ? `<b>CNNs</b>: see my paper on classifying gastrointestinal abnormalities in <a href="#research">Research</a>.`
+  : `<b>${s}</b> is part of my toolkit from my M.Tech, PG-Diploma and internships; it isn't the focus of a project shown here.`;
+});
+
+/* experience accordion */
+const jobs = [
+ { w:"Aug 2026 – now", r:"Trainee", o:"TransBnk Solutions (TBX), Mumbai", open:1, ps:["fcl","pdf","manifest","fin"],
+   p:["LLM payment-proof extraction: 30% → 84% tickets fully correct on held-out data","Document-intelligence pipeline (Gemini + Tesseract) at 3.3–3.8× lower cost per page","Manifest reconciliation web app and NBFC/bank reconciliation pipelines"] },
+ { w:"May – Aug 2026", r:"Cloud Engineer Intern", o:"TransBnk Solutions (TBX), Mumbai", ps:["cloud"],
+   p:["Terraform/Helm infrastructure on AWS (VPC, EC2, S3, RDS, EKS)","Jenkins CI/CD with GitHub webhooks; IAM, RBAC and cost optimisation"] },
+ { w:"Jun 2024 – Apr 2025", r:"Data Science Intern", o:"KONE Elevators, Pune", ps:["energy","genai"],
+   p:["LSTM/GRU energy forecasting: RMSE 2.3 MW, 18% better than ARIMA/XGBoost","RAG pipelines, LLM/SLM summarisation and a CrewAI/LangGraph resume-screening system"] },
+ { w:"2023 – 2025", r:"M.Tech projects", o:"Symbiosis Institute of Technology, Pune", ps:["capsule","pump","ayur","mapreduce"],
+   p:["Capsule-endoscopy classifier (DenseNet121, 14 classes): 94.9% validation accuracy","Multi-task water-pump model for status and remaining useful life, linked to a published patent application","GenAI apps: an Ayurveda Q&A chatbot and LangChain map-reduce summarisation"] },
+];
+$("#jobs").innerHTML = jobs.map(j => `
+ <details class="job"${j.open?" open":""}><summary><span class="when">${j.w}</span><span><h3>${j.r}</h3><span class="org">${j.o}</span></span><span class="pm" aria-hidden="true">+</span></summary>
+  <div class="in"><ul>${j.p.map(x=>`<li>${x}</li>`).join("")}</ul>
+  <div class="btns" style="margin-top:14px">${j.ps.map(id => `<button type="button" class="btn sm" data-open="${id}">${P.find(k=>k.id===id).t} →</button>`).join("")}</div></div>
+ </details>`).join("");
+
+/* research */
+const pubs = [
+ ["Paper · 2025","Deep Learning Approaches for Energy Consumption Forecasting: Analyzing Stress Factors and Optimizing Models for Future Demand","Discover Applied Sciences, Springer","https://link.springer.com/article/10.1007/s42452-025-07718-3","Read the paper ↗"],
+ ["Paper","Automated Classification of Gastrointestinal Abnormalities using Convolutional Neural Networks","International Journal of Intelligent Systems and Applications in Engineering","https://www.ijisae.org/index.php/IJISAE/article/view/4521","Read the paper ↗"],
+ ["Related project","Capsule Endoscopy Image Classification with DenseNet121","14-class GI-tract image classifier · 94.9% validation accuracy","#p-capsule","Open the project →"],
+ ["Patent application · published 12/2025","System and Method for Energy Consumption Forecasting Using Deep Learning-Based Processing Architecture","Indian Patent Application No. 202521109881 · first inventor","#p-energy","See the related project →"],
+ ["Patent application · published 10/2025","System and Method for Predicting Water Pump Remaining Useful Life and Machine Status Using AI","Indian Patent Application No. 202521096990 · co-inventor","#p-pump","See the related project →"],
+];
+$("#pubs").innerHTML = pubs.map(([k,t,v,u,l]) => `<div class="pub"><div class="kk">${k}</div><h3>${t}</h3><div class="v">${v}</div>${u?`<a href="${u}"${u.startsWith("http")?' target="_blank" rel="noopener"':""}>${l}</a>`:""}</div>`).join("");
+
+/* GitHub repositories */
+const LC = { "Jupyter Notebook":C[2], Python:C[1], HCL:"#7b6cf6", Shell:"#8fd16a", "YAML":C[4] };
+const repos = [
+ ["Multi-Task-Model-for-Fault-Status-Classification-and-RUL-Prediction-of-Water-Pumps","Jupyter Notebook","Multi-task model for pump status and remaining useful life","pump"],
+ ["Capsule-Endoscopy-","Jupyter Notebook","DenseNet121 classifier for 14 classes of GI-tract images","capsule"],
+ ["Telecom-Customer-Churn-Retention","Jupyter Notebook","Churn prediction with ensembles and a Flask app","churn"],
+ ["Ayurvedic_ChatBox","Python","Streamlit Q&A chatbot on the OpenAI API","ayur"],
+ ["NLP_Map-Reduce-RAG-technique","Jupyter Notebook","LangChain map-reduce document summarisation","mapreduce"],
+ ["Heart-Failure-Predicition","Jupyter Notebook","Analysis and predictive models for heart-failure clinical records",""],
+ ["Terraform-eks-cluster-deployment","HCL","EKS cluster with Terraform, deployed through a Jenkins pipeline","cloud"],
+ ["Terraform-Vpc-Jenkins-DB-RDS","HCL","VPC, Jenkins server and RDS with S3 state and DynamoDB locking","cloud"],
+ ["Terraform-Automation-using-Jenkins","HCL","Terraform runs automated with a Jenkinsfile","cloud"],
+ ["Terraform-Jenkins_Server-Creation","HCL","Jenkins server on AWS provisioned with Terraform","cloud"],
+ ["Ansible-Playbooks","YAML","Sample Ansible playbooks","cloud"],
+ ["Linux-Scripting-examples","Shell","Shell scripting practice",""],
+];
+$("#repos").innerHTML = repos.map(([n,l,d]) => `<a class="repo" href="https://github.com/sohamnav/${n}" target="_blank" rel="noopener"><b>${n.replace(/-$/,"").replace(/[-_]/g," ")}</b><span>${d}</span><small style="--c:${LC[l]||C[1]}"><i></i>${l} · GitHub ↗</small></a>`).join("");
+
+/* copy email + toast */
+const toast = (m) => { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200); };
+const copyMail = async () => {
+ const m = "2020sohamnavale@gmail.com";
+ try { await navigator.clipboard.writeText(m); toast("Email copied: " + m); } catch { location.href = "mailto:" + m; }
+};
+$("#copy-mail").addEventListener("click", copyMail);
+$("#copy-mail2").addEventListener("click", copyMail);
+
+/* command palette */
+const cmd = $("#cmd"), q = $("#q"), cl = $("#cl");
+const items = [
+ ...P.map(k => ({ l:k.t, h:"Project", go:() => openP(k.id) })),
+ ...[["impact","Impact at a glance"],["case","Case study"],["work","Projects"],["code","GitHub repositories"],["skills","Skills"],["experience","Experience"],["research","Research & patents"],["education","Education & certificates"],["contact","Contact"]]
+   .map(([id,l]) => ({ l, h:"Section", go:() => document.getElementById(id).scrollIntoView() })),
+ { l:"Copy email address", h:"Action", go:copyMail },
+ { l:"Download CV (PDF)", h:"Action", go:() => { const a = document.createElement("a"); a.href = "Soham_Navale_CV.pdf"; a.download = ""; a.click(); } },
+ { l:"Open LinkedIn", h:"Link", go:() => window.open("http://linkedin.com/in/soham-navale-572bab298","_blank","noopener") },
+ { l:"Open GitHub", h:"Link", go:() => window.open("http://github.com/sohamnav","_blank","noopener") },
+];
+let list = [], sel = 0;
+const draw = () => {
+ const s = q.value.trim().toLowerCase();
+ list = items.filter(i => !s || (i.l + " " + i.h).toLowerCase().includes(s));
+ sel = Math.min(sel, Math.max(list.length - 1, 0));
+ cl.innerHTML = list.map((i,n) => `<li><button type="button" data-n="${n}" class="${n===sel?"sel":""}"><span>${i.l}</span><small>${i.h}</small></button></li>`).join("") || `<li style="padding:14px;color:var(--mute)">No results</li>`;
+};
+const run = (n) => { const i = list[n]; if (!i) return; cmd.close(); i.go(); };
+const openCmd = () => { if (dlg.open) dlg.close(); q.value = ""; sel = 0; draw(); cmd.showModal(); q.focus(); };
+$("#open-cmd").addEventListener("click", openCmd);
+q.addEventListener("input", () => { sel = 0; draw(); });
+q.addEventListener("keydown", e => {
+ if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(sel + 1, list.length - 1); draw(); }
+ if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(sel - 1, 0); draw(); }
+ if (e.key === "Enter") { e.preventDefault(); run(sel); }
+});
+cl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) run(+b.dataset.n); });
+cmd.addEventListener("click", e => { if (e.target === cmd) cmd.close(); });
+document.addEventListener("keydown", e => {
+ const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName);
+ if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing && !dlg.open && !cmd.open)) { e.preventDefault(); openCmd(); }
+});
+
+/* scroll progress, active nav, back to top */
+const prog = $("#prog"), topBtn = $("#top");
+const onScroll = () => {
+ const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+ prog.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`;
+ topBtn.classList.toggle("on", h.scrollTop > 900);
+};
+addEventListener("scroll", onScroll, { passive:true }); onScroll();
+topBtn.addEventListener("click", () => scrollTo({ top:0 }));
+const navLinks = [...document.querySelectorAll("#links a")];
+const io = new IntersectionObserver(es => es.forEach(en => {
+ if (en.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin:"-45% 0px -50% 0px" });
+navLinks.forEach(a => { const s = document.querySelector(a.getAttribute("href")); if (s) io.observe(s); });
+
+fromHash();
+}
+</script>
+</body>
+</html>
