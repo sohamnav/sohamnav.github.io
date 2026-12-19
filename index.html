@@ -12,14 +12,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0b1433;--bg2:#101c46;--bg3:#16245a;--ink:#eef1fb;--mute:#a9b3d6;--line:#25336c;
---c1:#3b4fd8;--c2:#4fc1c6;--c3:#f7e463;--c4:#e8452c;--r:22px}
+:root{color-scheme:dark;--bg:#06130f;--bg2:#0c1f19;--bg3:#143027;--ink:#ecfdf5;--mute:#9fc8b8;--line:#1f4438;
+--c1:#34d399;--c2:#2dd4bf;--c3:#a3e635;--c4:#38bdf8;--c5:#fbbf24;--r:22px;
+--grad:linear-gradient(110deg,#10b981,#14b8a6 50%,#a3e635);--btn:linear-gradient(110deg,#047857,#0f766e);--btnInk:#fff;--glow:#10b981;
+--h1g:linear-gradient(100deg,#fff 15%,#a7f3d0 55%,#5eead4 90%);--blob:linear-gradient(140deg,#10b981,#a3e635 50%,#2dd4bf);
+--big:linear-gradient(145deg,#064e3b,#047857 45%,#0e7490);--bigglow:#059669;--contact:linear-gradient(120deg,#064e3b,#047857 40%,#0f766e 75%,#155e75);
+--nav:rgb(6 19 15/.72);--alt:rgb(12 31 25/.62);--chipbg:#0f2a21;--chipbd:#24584a;--soft:#cfe6dc;--mq:#3f6f60;--mq2:#7fb3a1;--onc3:#06130f;
+--shadow:rgb(0 0 0/.42);--backdrop:rgb(2 10 7/.8);--spark:rgb(255 255 255/.22);
+--aurora:radial-gradient(900px 620px at 88% -8%,rgb(16 185 129/.24),transparent 62%),radial-gradient(760px 520px at -8% 28%,rgb(20 184 166/.15),transparent 60%),radial-gradient(760px 620px at 60% 112%,rgb(163 230 53/.10),transparent 62%)}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
-h1{font-size:clamp(42px,6.2vw,78px);font-weight:800;letter-spacing:-.02em;background:linear-gradient(100deg,#fff 35%,#c4cfff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(42px,6.2vw,78px);font-weight:800;letter-spacing:-.02em;background:var(--h1g);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2{font-size:clamp(30px,3.6vw,48px);font-weight:800}
 h3{font-size:21px;font-weight:800}
 p{margin:0}
@@ -35,7 +41,7 @@ button{font:inherit;color:inherit}
 
 /* progress + nav */
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3));z-index:20}
-nav{position:sticky;top:0;z-index:10;background:rgb(11 20 51/.92);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:10;background:var(--nav);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:12px;padding:12px max(5vw,16px)}
 nav .me-s{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;font-family:"Red Hat Display";font-weight:800;font-size:18px;white-space:nowrap}
 nav .me-s img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:2px solid var(--c2)}
@@ -51,22 +57,22 @@ nav .me-s img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-p
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:700;border:1.5px solid var(--line);color:var(--ink);background:var(--bg2);cursor:pointer;transition:border-color .2s,transform .2s}
 .btn:hover{border-color:var(--c2);transform:translateY(-2px)}
-.btn.main{background:var(--c3);color:#0b1433;border-color:var(--c3)}
+.btn.main{background:var(--c3);color:var(--onc3);border-color:var(--c3)}
 .btn.sm{min-height:44px;padding:0 14px;font-size:14.5px}
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgb(79 193 198/.12);border:1px solid rgb(79 193 198/.4);color:var(--c2);font-weight:700;font-size:14.5px;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:color-mix(in srgb,var(--c2) 12%,transparent);border:1px solid color-mix(in srgb,var(--c2) 40%,transparent);color:var(--c2);font-weight:700;font-size:14.5px;margin-bottom:22px}
 .pill i,.chip i{width:9px;height:9px;border-radius:50%;background:var(--c2);flex:none}
 .role{font-family:"Red Hat Display";font-weight:500;font-size:clamp(20px,2.2vw,26px);color:var(--c2);margin:14px 0 16px}
 .where{color:var(--mute);margin-top:18px;font-size:15px}
 .me{position:relative;width:min(100%,430px);margin-inline:auto;aspect-ratio:4/5}
-.me .blob{position:absolute;inset:5% -5% -4% 7%;border-radius:36px;background:linear-gradient(140deg,var(--c1),var(--c2) 60%,var(--c3));transform:rotate(4deg)}
-.me img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;box-shadow:0 30px 60px rgb(0 0 0/.45)}
-.chip{position:absolute;background:#0e1a44;border:1px solid #2f3f86;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px rgb(0 0 0/.4);font-size:13px;line-height:1.3;color:var(--mute);text-decoration:none;cursor:pointer;transition:border-color .2s}
+.me .blob{position:absolute;inset:5% -5% -4% 7%;border-radius:36px;background:var(--blob);transform:rotate(4deg)}
+.me img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:30px;box-shadow:0 30px 60px var(--shadow)}
+.chip{position:absolute;background:var(--chipbg);border:1px solid var(--chipbd);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 14px 34px var(--shadow);font-size:13px;line-height:1.3;color:var(--mute);text-decoration:none;cursor:pointer;transition:border-color .2s}
 .chip:hover{border-color:var(--c2)}
 .chip strong{font-family:"Red Hat Display";font-weight:800;font-size:24px;color:var(--c3)}
-.chip .aws{font-family:"Red Hat Display";font-weight:800;font-size:15px;color:#0b1433;background:var(--c3);border-radius:8px;padding:6px 8px}
+.chip .aws{font-family:"Red Hat Display";font-weight:800;font-size:15px;color:var(--onc3);background:var(--c3);border-radius:8px;padding:6px 8px}
 .chip.cd{color:var(--ink);font-weight:700}
 .ca{left:-16%;top:16%}.cb{right:-14%;top:62%}.cc{left:-12%;bottom:8%}.cd{right:4%;top:-3%}
 .cc strong{color:var(--c2)}
@@ -77,22 +83,22 @@ nav .me-s img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-p
 /* marquee */
 .mq{overflow:hidden;border-block:1px solid var(--line);padding-block:18px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq div{display:flex;gap:44px;width:max-content}
-.mq span{font-family:"Red Hat Display";font-weight:800;font-size:22px;color:#4a5a9a;white-space:nowrap}
-.mq span:nth-child(3n+1){color:#7f8cc4}
+.mq span{font-family:"Red Hat Display";font-weight:800;font-size:22px;color:var(--mq);white-space:nowrap}
+.mq span:nth-child(3n+1){color:var(--mq2)}
 
 /* bento */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(150px,auto);gap:16px}
 .tile{position:relative;overflow:hidden;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .25s,border-color .25s;text-decoration:none}
-.tile:hover{transform:translateY(-4px);border-color:#3a4c96}
+.tile:hover{transform:translateY(-4px);border-color:var(--c1)}
 .tile strong{font-family:"Red Hat Display";font-weight:800;font-size:clamp(34px,4vw,54px);line-height:1}
 .tile span{color:var(--mute);font-size:15px}
 .tile em{font-style:normal;font-size:13.5px;color:var(--c2);font-weight:700}
-.tile.big{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#1b2a72,#0f6c78)}
+.tile.big{grid-column:span 2;grid-row:span 2;background:var(--big)}
 .tile.big strong{font-size:clamp(46px,6vw,80px);white-space:nowrap}
-.tile.big span{color:#dbe3ff;font-size:17px;max-width:34ch}
+.tile.big span{color:rgb(255 255 255/.85);font-size:17px;max-width:34ch}
 .tile.wide{grid-column:span 2}
 .spark{display:flex;align-items:end;gap:6px;height:64px}
-.spark i{flex:1;border-radius:6px 6px 2px 2px;background:rgb(255 255 255/.22)}
+.spark i{flex:1;border-radius:6px 6px 2px 2px;background:var(--spark)}
 .spark i:last-child{background:var(--c3)}
 @media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.big{grid-row:span 1}}
 @media(max-width:520px){.bento{grid-template-columns:minmax(0,1fr)}.tile.big,.tile.wide{grid-column:auto}}
@@ -108,8 +114,8 @@ nav .me-s img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-p
 .steps button[aria-selected=true] b{background:var(--c2);color:var(--bg)}
 .panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
 .panel h4{font-size:24px;margin-bottom:10px}
-.panel p{color:#d3d9f0}
-.panel ul{margin:12px 0 0;padding-left:20px;color:#d3d9f0}
+.panel p{color:var(--soft)}
+.panel ul{margin:12px 0 0;padding-left:20px;color:var(--soft)}
 .panel li{margin:6px 0}
 .bars{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr) minmax(0,60px);gap:12px;align-items:center;margin:9px 0;font-size:15px}
@@ -128,26 +134,26 @@ nav .me-s img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-p
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;margin-top:24px}
 .card{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:14px;grid-column:span 2;text-decoration:none;cursor:pointer;transition:transform .25s,border-color .25s}
 .card.wide{grid-column:span 3}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgb(79 193 198/.13),transparent 60%);opacity:0;transition:opacity .25s}
-.card:hover{transform:translateY(-4px);border-color:#3a4c96}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgb(34 211 238/.13),transparent 60%);opacity:0;transition:opacity .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--c1)}
 .card:hover::before{opacity:1}
 .card[hidden]{display:none}
 .card .tag{display:block;font-size:13.5px;color:var(--mute);margin-top:4px}
-.card p{color:#d3d9f0}
+.card p{color:var(--soft)}
 .card .hit{display:flex;align-items:baseline;gap:10px;margin-top:auto}
 .card .hit strong{white-space:nowrap;font-family:"Red Hat Display";font-weight:800;font-size:34px;line-height:1}
 .card .hit span{color:var(--mute);font-size:14px}
 .card .more{font-weight:700;color:var(--c2);font-size:14.5px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{font-size:13.5px;padding:5px 11px;border-radius:999px;background:var(--bg3);color:#cfd6f2}
+.chips span{font-size:13.5px;padding:5px 11px;border-radius:999px;background:var(--bg3);color:var(--soft)}
 .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center}
 .empty{color:var(--mute);margin-top:18px}
 @media(max-width:1000px){.card,.card.wide{grid-column:span 3}}
 @media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.card,.card.wide{grid-column:1/-1}}
 
 /* dialogs */
-dialog{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--bg2);color:var(--ink);box-shadow:0 40px 100px rgb(0 0 0/.6)}
-dialog::backdrop{background:rgb(4 8 24/.78)}
+dialog{width:min(920px,calc(100% - 24px));max-height:calc(100% - 24px);padding:0;border:1px solid var(--line);border-radius:26px;background:var(--bg2);color:var(--ink);box-shadow:0 40px 100px var(--shadow)}
+dialog::backdrop{background:var(--backdrop)}
 .dh{position:sticky;top:0;display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--bg2);border-bottom:1px solid var(--line);z-index:1}
 .dh .sp{margin-right:auto;color:var(--mute);font-size:14px}
 .x{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-size:20px;line-height:1}
@@ -155,13 +161,13 @@ dialog::backdrop{background:rgb(4 8 24/.78)}
 .db{padding:clamp(20px,4vw,40px)}
 .db .tag{color:var(--c2);font-weight:700;font-size:14.5px}
 .db h3{font-size:clamp(28px,3.6vw,40px);margin:8px 0 12px}
-.db .sum{color:#d3d9f0;font-size:18px;max-width:64ch}
+.db .sum{color:var(--soft);font-size:18px;max-width:64ch}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:26px 0 6px}
 .kpis div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
 .kpis strong{display:block;font-family:"Red Hat Display";font-weight:800;font-size:28px;color:var(--c3);line-height:1.1}
 .kpis span{color:var(--mute);font-size:14px}
 .db h4{font-size:19px;margin:26px 0 10px}
-.db ul{margin:0;padding-left:20px;color:#d3d9f0}
+.db ul{margin:0;padding-left:20px;color:var(--soft)}
 .db li{margin:6px 0}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .flow span{padding:8px 12px;border-radius:12px;background:var(--bg3);font-weight:700;font-size:14px}
@@ -173,7 +179,7 @@ dialog::backdrop{background:rgb(4 8 24/.78)}
 .repo:hover{border-color:var(--c2);transform:translateY(-3px)}
 .repo b{font-family:"Red Hat Display";font-size:16.5px;overflow-wrap:anywhere}
 .repo span{color:var(--mute);font-size:14px}
-.repo small{display:flex;align-items:center;gap:8px;color:#cfd6f2;font-size:13px;margin-top:auto}
+.repo small{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:13px;margin-top:auto}
 .repo small i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 @media(max-width:900px){.repos{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.repos{grid-template-columns:minmax(0,1fr)}}
@@ -181,9 +187,9 @@ dialog::backdrop{background:rgb(4 8 24/.78)}
 .sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .sk>div{border-top:3px solid var(--c);padding-top:16px}
 .sk h3{font-size:18px;margin-bottom:12px}
-.skill{min-height:38px;padding:0 13px;font-weight:500;font-size:14px;color:#cfd6f2;background:var(--bg3);border-color:transparent}
+.skill{min-height:38px;padding:0 13px;font-weight:500;font-size:14px;color:var(--soft);background:var(--bg3);border-color:transparent}
 .skill:hover,.skill[aria-pressed=true]{border-color:var(--c2);color:var(--ink)}
-.skill[aria-pressed=true]{background:rgb(79 193 198/.18)}
+.skill[aria-pressed=true]{background:color-mix(in srgb,var(--c2) 18%,transparent)}
 .used{margin-top:26px;padding:18px 20px;border-radius:18px;background:var(--bg);border:1px dashed var(--line);color:var(--mute)}
 .used b{color:var(--ink)}
 .used .btn{margin:10px 8px 0 0}
@@ -200,7 +206,7 @@ dialog::backdrop{background:rgb(4 8 24/.78)}
 .job summary .pm{font-size:26px;color:var(--mute);transition:transform .2s;text-align:center}
 .job[open] summary .pm{transform:rotate(45deg)}
 .job .in{padding:0 22px 22px calc(180px + 42px)}
-.job ul{margin:0;padding-left:18px;color:#d3d9f0}
+.job ul{margin:0;padding-left:18px;color:var(--soft)}
 .job li{margin:5px 0}
 @media(max-width:700px){.job summary{grid-template-columns:minmax(0,1fr) 32px}.job summary .when{grid-column:1/-1}.job .in{padding:0 22px 22px}}
 
@@ -226,11 +232,11 @@ dialog::backdrop{background:rgb(4 8 24/.78)}
 @media(max-width:860px){.edu{grid-template-columns:minmax(0,1fr)}}
 
 /* contact */
-.contact{background:linear-gradient(120deg,var(--c1),#2a3fb8 45%,#1f8f9a)}
+.contact{background:var(--contact);color:#fff}
 .contact h2{font-size:clamp(34px,5vw,62px);max-width:16ch}
 .contact .lead{color:#e4e9ff}
 .contact .btn{background:rgb(255 255 255/.12);border-color:rgb(255 255 255/.4)}
-.contact .btn.main{background:var(--c3);color:#0b1433;border-color:var(--c3)}
+.contact .btn.main{background:var(--c3);color:var(--onc3);border-color:var(--c3)}
 .roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .roles span{padding:8px 14px;border-radius:999px;background:rgb(255 255 255/.14);font-weight:700;font-size:14.5px}
 footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;max-width:1240px;margin-inline:auto}
@@ -242,18 +248,40 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
 #cl button{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left;background:transparent;border:0;border-radius:12px;padding:12px 14px;cursor:pointer;min-height:44px}
 #cl button:hover,#cl button.sel{background:var(--bg3)}
 #cl small{color:var(--mute)}
-#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--c3);color:#0b1433;font-weight:700;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:30;max-width:calc(100% - 32px)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--c3);color:var(--onc3);font-weight:700;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:30;max-width:calc(100% - 32px)}
 #toast.on{transform:translate(-50%,0)}
 #top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--bg3);border:1px solid var(--line);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;z-index:9;font-size:20px}
 #top.on{opacity:1;pointer-events:auto}
 
 @media(prefers-reduced-motion:no-preference){
- .pill i{animation:ping 2s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgb(79 193 198/.6)}70%,100%{box-shadow:0 0 0 10px rgb(79 193 198/0)}}
+ .pill i{animation:ping 2s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c2) 60%,transparent)}70%,100%{box-shadow:0 0 0 10px color-mix(in srgb,var(--c2) 0%,transparent)}}
  .chip{animation:bob 6s ease-in-out infinite}.cb{animation-delay:-2s}.cc{animation-delay:-4s}.cd{animation-delay:-1s}@keyframes bob{50%{transform:translateY(-8px)}}
  .mq div{animation:mq 40s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
  .mq:hover div{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* aurora colour layer */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--aurora)}
+.alt{background:var(--alt)}
+nav{backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.links a.on,.tabs button[aria-pressed=true]{background:var(--btn);color:var(--btnInk);border-color:transparent}
+.btn.main{background:var(--btn);color:var(--btnInk);border-color:transparent;box-shadow:0 10px 30px -10px var(--glow)}
+.tile.big{color:#fff}
+.tile.big em{color:#ccfbef}
+.contact .btn.main{background:var(--c3);color:var(--onc3);box-shadow:none}
+.head h2::before{content:"";display:block;width:56px;height:5px;border-radius:5px;background:var(--grad);margin-bottom:16px}
+.tile:hover{border-color:var(--c1);box-shadow:0 18px 50px -24px var(--c1)}
+.tile.big{box-shadow:0 30px 80px -30px var(--bigglow)}
+.card::after{content:"";position:absolute;left:24px;right:24px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--k),transparent)}
+.card::before{background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--k) 20%,transparent),transparent 60%)}
+.card:hover{border-color:color-mix(in srgb,var(--k) 65%,transparent);box-shadow:0 22px 60px -28px var(--k)}
+.card .more{color:var(--k)}
+.edu div:nth-child(2) strong{color:var(--c3)}
+.edu div:nth-child(3) strong{color:var(--c4)}
+.pub{border-top:3px solid var(--c1)}
+.pub:nth-child(2){border-top-color:var(--c2)}.pub:nth-child(3){border-top-color:var(--c5)}.pub:nth-child(4){border-top-color:var(--c3)}.pub:nth-child(5){border-top-color:var(--c4)}
+
 </style>
 </head>
 <body>
@@ -272,7 +300,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
  <div>
   <div class="pill"><i></i>Open to AI/ML &amp; GenAI engineering roles</div>
   <h1>Soham Navale</h1>
-  <p class="role">AI/ML Engineer · Data Scientist</p>
+  <p class="role"><span style="white-space:nowrap">AI/ML Engineer</span> · <span style="white-space:nowrap">Data Scientist</span> · <span style="white-space:nowrap">GenAI &amp; MLOps Engineer</span></p>
   <p class="lead" style="margin-top:0">I build LLM systems that read messy real-world documents, forecasting models that beat strong baselines, and the tested pipelines that put them into production. Agricultural engineer by training, with an M.Tech in AI &amp; Machine Learning.</p>
   <div class="btns">
    <a class="btn main" href="#work">Explore projects</a>
@@ -398,7 +426,7 @@ footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;
 
 <script>
 {
-const C = ["#3b4fd8","#4fc1c6","#f7e463","#e8452c"];
+const C = ["var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
 const $ = (s) => document.querySelector(s);
 
 const P = [
@@ -444,13 +472,13 @@ const P = [
    did:["Stacked LSTM/GRU models with engineered temporal features","Time-series cross-validation to prevent leakage","Hyper-parameter search with Optuna","Automated retraining and versioning with MLflow","Real-time inference behind FastAPI"] },
  { id:"genai", cat:"genai", wide:1, c:C[2], t:"RAG search & multi-agent HR assistant", tag:"KONE · GenAI",
    d:"LangChain RAG for enterprise Q&A, in-house LLM/SLM summarisation, and a CrewAI/LangGraph resume-screening system.",
-   hit:["In-house","LLMs replaced paid APIs"], s:["LangChain","CrewAI","LangGraph","Ollama","HuggingFace","RAG"],
+   hit:["In-house","LLMs replaced paid APIs"], s:["LangChain","CrewAI","LangGraph","Agentic workflows","Ollama","HuggingFace","RAG"],
    sum:"Bring generative AI into everyday enterprise work without depending on costly third-party APIs.",
    kpi:[["RAG","semantic search + context-aware Q&A"],["LLM/SLM","summaries, sentiment, keywords"],["Multi-agent","resume ↔ job matching"]],
    flow:["Documents","Embeddings","Retriever","LLM","Answer with context"],
    prob:["Search across internal documents was keyword-only","Paid APIs were costly for summarisation","Resume screening was manual"],
    did:["Built RAG pipelines in LangChain with careful prompt design","Deployed LLM/SLM models for real-time summarisation, sentiment and keyword extraction","Created a CrewAI/LangGraph multi-agent system that matches resumes to job descriptions"] },
- { id:"cloud", cat:"cloud", wide:1, c:C[0], t:"Cloud infrastructure & CI/CD", tag:"TBX · cloud engineering",
+ { id:"cloud", cat:"cloud", wide:1, c:C[4], t:"Cloud infrastructure & CI/CD", tag:"TBX · cloud engineering",
    d:"AWS infrastructure as code, Jenkins pipelines for Kubernetes deployments, security hardening and cost rightsizing.",
    hit:["AWS SAA","certified architect"], s:["AWS","Terraform","Helm","Kubernetes","Jenkins","Docker"],
    sum:"Stand up and run the cloud platform for ML and data services safely and cheaply.",
@@ -461,7 +489,7 @@ const P = [
    links:[["EKS with Terraform + Jenkins","https://github.com/sohamnav/Terraform-eks-cluster-deployment"],["VPC + Jenkins + RDS","https://github.com/sohamnav/Terraform-Vpc-Jenkins-DB-RDS"],["Terraform automation via Jenkinsfile","https://github.com/sohamnav/Terraform-Automation-using-Jenkins"],["Ansible playbooks","https://github.com/sohamnav/Ansible-Playbooks"]] },
  { id:"capsule", cat:"ml", c:C[3], t:"Capsule endoscopy image classification", tag:"M.Tech · medical imaging",
    d:"Transfer-learning DenseNet121 that sorts capsule-endoscopy frames of the GI tract into 14 classes.",
-   hit:["94.9%","validation accuracy · AUC 0.998"], s:["TensorFlow","Keras","DenseNet","CNNs","Python"],
+   hit:["94.9%","validation accuracy · AUC 0.998"], s:["TensorFlow","Keras","DenseNet","CNNs","Fine-tuning","Python"],
    sum:"A capsule endoscopy produces tens of thousands of frames per patient. Classifying them automatically helps doctors reach the abnormal findings faster.",
    kpi:[["94.9%","validation accuracy"],["0.998","validation AUC"],["96.4% / 93.9%","precision / recall"],["47,238","images across 14 classes"]],
    flow:["Endoscopy frames","Resize to 256×256","DenseNet121 (ImageNet)","14-class head","Evaluation"],
@@ -513,8 +541,8 @@ $("#mq").innerHTML = [...stack, ...stack].map(x => `<span>${x}</span>`).join("")
 /* project cards (links, so each has a shareable URL) */
 const cards = $("#cards");
 cards.innerHTML = P.map(k => `
- <a class="card${k.wide?' wide':''}" href="#p-${k.id}" id="card-${k.id}">
-  <span class="ico" style="background:${k.c}22"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" fill="${k.c}"/><rect x="12" y="2" width="8" height="8" rx="2" fill="${k.c}" opacity=".55"/><rect x="2" y="12" width="8" height="8" rx="2" fill="${k.c}" opacity=".55"/><rect x="12" y="12" width="8" height="8" rx="2" fill="${k.c}"/></svg></span>
+ <a class="card${k.wide?' wide':''}" href="#p-${k.id}" id="card-${k.id}" style="--k:${k.c}">
+  <span class="ico" style="background:color-mix(in srgb,${k.c} 14%,transparent)"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="2" width="8" height="8" rx="2" style="fill:${k.c}"/><rect x="12" y="2" width="8" height="8" rx="2" style="fill:${k.c}" opacity=".55"/><rect x="2" y="12" width="8" height="8" rx="2" style="fill:${k.c}" opacity=".55"/><rect x="12" y="12" width="8" height="8" rx="2" style="fill:${k.c}"/></svg></span>
   <div><h3>${k.t}</h3><span class="tag">${k.tag}</span></div>
   <p>${k.d}</p>
   <div class="chips">${k.s.map(x=>`<span>${x}</span>`).join("")}</div>
@@ -621,12 +649,14 @@ showStep(0);
 
 /* skills → projects */
 const SK = [
- ["Generative AI", C[2], ["Prompt engineering","RAG","LangChain","LangGraph","CrewAI","LiteLLM","Gemini","Databricks","HuggingFace","Ollama","OpenAI API","Streamlit"]],
- ["Machine learning", C[1], ["LSTM/GRU","CNNs","DenseNet","Keras","scikit-learn","XGBoost","imbalanced-learn","Optuna","MLflow","Tesseract","PyTorch","TensorFlow","Time-series","YOLOv8","OpenCV"]],
- ["Cloud & MLOps", C[0], ["AWS","Terraform","Helm","Kubernetes","Docker","Jenkins","FastAPI","Flask","Ansible","DVC","GitHub Actions","Kafka"]],
- ["Engineering", C[3], ["Python","TypeScript","React","pandas","pytest","Playwright","MySQL","PostgreSQL","SQL"]],
+ ["Generative AI", C[2], ["LLMs","NLP","Prompt engineering","RAG","Embeddings & vector search","Multimodal LLMs","LLM evaluation","LLMOps","AI agents","Chatbots","Fine-tuning","Agentic workflows","LangChain","LangGraph","CrewAI","LiteLLM","Gemini","Databricks","HuggingFace","Ollama","OpenAI API","Streamlit"]],
+ ["Machine learning", C[1], ["Predictive modelling","Feature engineering","EDA","Statistics","Model evaluation","Transfer learning","LSTM/GRU","CNNs","DenseNet","Keras","scikit-learn","XGBoost","imbalanced-learn","Optuna","MLflow","Tesseract","PyTorch","TensorFlow","Transformers","Time-series","YOLOv8","OpenCV"]],
+ ["Cloud & MLOps", C[0], ["MLOps","Model serving","Model registry","CI/CD","Infrastructure as code","Linux","AWS","Terraform","Helm","Kubernetes","Docker","Jenkins","FastAPI","Flask","Ansible","DVC","GitHub Actions","Kafka"]],
+ ["Engineering", C[3], ["Python","TypeScript","React","pandas","pytest","Playwright","MySQL","PostgreSQL","MongoDB","SQL","Git","NumPy","Matplotlib","Spark","ETL pipelines","Power BI","Tableau"]],
 ];
-const uses = (s) => P.filter(k => k.s.some(x => x.toLowerCase().includes(s.toLowerCase())) || (s === "Time-series" && k.id === "energy") || (s === "Ansible" && k.id === "cloud"));
+// skills that no project's stack names literally: skill -> project ids
+const MAP = { "Time-series":["energy"], "Ansible":["cloud"], "LLMs":["fcl","pdf","genai","ayur","mapreduce"], "NLP":["genai","mapreduce","ayur"], "Embeddings & vector search":["genai"], "Multimodal LLMs":["fcl"], "LLM evaluation":["fcl"], "LLMOps":["fcl","pdf"], "AI agents":["genai"], "Chatbots":["ayur"], "Predictive modelling":["churn","pump","energy"], "Feature engineering":["energy","pump"], "EDA":["churn"], "Statistics":["energy","churn"], "Model evaluation":["capsule","churn","pump"], "Transfer learning":["capsule"], "MLOps":["energy","cloud"], "Model serving":["energy","churn"], "Model registry":["energy"], "CI/CD":["cloud"], "Infrastructure as code":["cloud"], "Linux":["cloud"], "NumPy":["capsule"], "Matplotlib":["capsule"], "ETL pipelines":["fin","pdf"] };
+const uses = (s) => P.filter(k => k.s.some(x => x.toLowerCase().includes(s.toLowerCase())) || (MAP[s] || []).includes(k.id));
 $("#sk").innerHTML = SK.map(([h,c,l]) => `<div style="--c:${c}"><h3>${h}</h3><div class="chips">${l.map(x => `<button type="button" class="skill" aria-pressed="false" data-s="${x}">${x}</button>`).join("")}</div></div>`).join("");
 $("#sk").addEventListener("click", e => {
  const b = e.target.closest(".skill"); if (!b) return;
@@ -658,7 +688,7 @@ $("#jobs").innerHTML = jobs.map(j => `
 /* research */
 const pubs = [
  ["Paper · 2025","Deep Learning Approaches for Energy Consumption Forecasting: Analyzing Stress Factors and Optimizing Models for Future Demand","Discover Applied Sciences, Springer","https://link.springer.com/article/10.1007/s42452-025-07718-3","Read the paper ↗"],
- ["Paper","Automated Classification of Gastrointestinal Abnormalities using Convolutional Neural Networks","International Journal of Intelligent Systems and Applications in Engineering","https://www.ijisae.org/index.php/IJISAE/article/view/4521","Read the paper ↗"],
+ ["Paper · 2024","Automated Classification of Gastrointestinal Abnormalities using Convolutional Neural Networks","International Journal of Intelligent Systems and Applications in Engineering (IJISAE), Vol. 12(12s)","https://www.ijisae.org/index.php/IJISAE/article/view/4521","Read the paper ↗"],
  ["Related project","Capsule Endoscopy Image Classification with DenseNet121","14-class GI-tract image classifier · 94.9% validation accuracy","#p-capsule","Open the project →"],
  ["Patent application · published 12/2025","System and Method for Energy Consumption Forecasting Using Deep Learning-Based Processing Architecture","Indian Patent Application No. 202521109881 · first inventor","#p-energy","See the related project →"],
  ["Patent application · published 10/2025","System and Method for Predicting Water Pump Remaining Useful Life and Machine Status Using AI","Indian Patent Application No. 202521096990 · co-inventor","#p-pump","See the related project →"],
